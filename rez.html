@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме - Меньшиков Никита</title>
+    <style>
+        /* Общий сброс и шрифт */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e0e0e0;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .resume-card {
+            max-width: 1000px;
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 40px 45px;
+            border-radius: 8px;
+        }
+
+        /* ШАПКА */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 25px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .photo {
+            flex-shrink: 0;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #f0f2f5;
+            border: 2px solid #d0d7de;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h1 {
+            font-size: 32px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .contact-info .subhead {
+            font-size: 18px;
+            color: #475569;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 25px;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .contact-details span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .contact-details i {
+            font-style: normal;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        .contact-details a {
+            color: #0a66c2;
+            text-decoration: none;
+        }
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        /* СЕТКА */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 2.2fr;
+            gap: 35px;
+        }
+
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .block {
+            border-bottom: 1px solid #eaecf0;
+            padding-bottom: 18px;
+        }
+        .block:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .block h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+            border-left: 4px solid #0a66c2;
+            padding-left: 12px;
+        }
+
+        /* Желаемая должность */
+        .target-block {
+            background: #f8fafc;
+            padding: 16px 18px;
+            border-radius: 8px;
+            border-left: 4px solid #0a66c2;
+        }
+
+        .target-block .title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .target-block .salary {
+            font-size: 18px;
+            color: #164863;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* Опыт */
+        .job-item {
+            margin-bottom: 18px;
+        }
+        .job-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .job-item .job-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 16px;
+            flex-wrap: wrap;
+        }
+
+        .job-item .company {
+            color: #334155;
+            font-weight: 500;
+            margin: 2px 0 6px 0;
+        }
+
+        .job-item .desc {
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: #1e293b;
+            padding-left: 6px;
+            list-style-type: none;
+        }
+
+        .job-item .desc li {
+            margin-bottom: 4px;
+            position: relative;
+            padding-left: 18px;
+        }
+        .job-item .desc li::before {
+            content: "•";
+            color: #0a66c2;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Образование */
+        .edu-item {
+            margin-bottom: 12px;
+        }
+        .edu-item .year {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .edu-item .spec {
+            font-weight: 500;
+            color: #1e293b;
+        }
+        .edu-item .place {
+            color: #475569;
+            font-size: 14px;
+        }
+
+        /* Навыки теги */
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 10px;
+            margin-top: 2px;
+        }
+
+        .skills-tags .tag {
+            background: #eef2f6;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #0f172a;
+            border: 1px solid #dce1e8;
+        }
+
+        .skills-tags .tag.highlight {
+            background: #dbeafe;
+            border-color: #a5c9ff;
+            font-weight: 500;
+        }
+
+        .about-text {
+            font-size: 14.5px;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+
+        /* Дополнительная информация — стиль как у остальных блоков */
+        .info-text {
+            font-size: 14.5px;
+            line-height: 1.7;
+            color: #1e293b;
+        }
+
+        .info-text li {
+            margin-bottom: 4px;
+            position: relative;
+            padding-left: 18px;
+            list-style-type: none;
+        }
+
+        .info-text li::before {
+            content: "•";
+            color: #0a66c2;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Адаптив */
+        @media (max-width: 750px) {
+            .resume-card {
+                padding: 25px 18px;
+            }
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .contact-details {
+                justify-content: center;
+            }
+            .photo {
+                width: 110px;
+                height: 110px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .resume-card {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 20px 30px;
+            }
+            .target-block {
+                background: #f4f6f8 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .skills-tags .tag {
+                background: #eef2f6 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .skills-tags .tag.highlight {
+                background: #dbeafe !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="resume-card">
+
+    <!-- ШАПКА: Фото + Контакты -->
+    <header class="header">
+        <div class="photo">
+            <!-- ЗДЕСЬ ВСТАВЬТЕ ССЫЛКУ НА ВАШЕ ФОТО -->
+            <img src="img.png" alt="Фото Никиты Меньшикова">
+        </div>
+        <div class="contact-info">
+            <h1>Меньшиков Никита Иванович</h1>
+            <div class="subhead">Специалист по тестированию в области информационных технологий (QA)</div>
+            <div class="contact-details">
+                <span><i>📍</i> Вологда, 18 лет</span>
+                <span><i>📧</i> <a href="mailto:nikita166152@gmail.com">nikita166152@gmail.com</a></span>
+                <span><i>📱</i> +7 911 048 5373</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ОСНОВНАЯ СЕТКА -->
+    <div class="main-grid">
+
+        <!-- ЛЕВАЯ КОЛОНКА -->
+        <div class="left-col">
+
+            <!-- Желаемая должность + ЗП -->
+            <div class="target-block">
+                <div class="title">Специалист по тестированию в области информационных технологий</div>
+                <div class="salary">💰 50 000 – 70 000 ₽</div>
+            </div>
+
+            <!-- Навыки -->
+            <section class="block">
+                <h2>Профессиональные навыки</h2>
+                <div class="skills-tags">
+                    <span class="tag highlight">Ручное тестирование</span>
+                    <span class="tag highlight">Составление тест-кейсов</span>
+                    <span class="tag highlight">Тест-дизайн</span>
+                    <span class="tag">Программирование (Python, Java)</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">Postman (API)</span>
+                    <span class="tag">Разработка интерфейсов UI/UX</span>
+                    <span class="tag">Работа с системами контроля версий (Git / GitHub)</span>
+                    <span class="tag">Внимательность</span>
+                    <span class="tag">Работа в команде</span>
+                </div>
+            </section>
+
+            <!-- Образование -->
+            <section class="block">
+                <h2>Образование</h2>
+                <div class="edu-item">
+                    <div class="year">2023 – 2027</div>
+                    <div class="spec">Информационные системы и программирование. Специалист по тестированию в области информационных технологий</div>
+                    <div class="place">АПОУ ВО «ВКСиИТ», Вологда</div>
+                </div>
+            </section>
+
+            <!-- О себе (хобби) -->
+            <section class="block">
+                <h2>Личные навыки / О себе</h2>
+                <div class="about-text">
+                    Увлекаюсь компьютерными играми, в том числе стратегическими и многопользовательскими проектами. Это хобби развило во мне такие качества, как стратегическое мышление, умение быстро адаптироваться к меняющимся условиям и анализ больших объёмов информации в ограниченное время. В процессе игры я постоянно сталкиваюсь с необходимостью искать нестандартные решения, работать в команде и достигать поставленных целей — навыки, которые я успешно применяю и в профессиональной деятельности. Кроме того, интерес к игровой индустрии подогревает моё желание разбираться в технической части продуктов, понимать пользовательский опыт и находить скрытые ошибки (баги), что напрямую связано с моей будущей профессией тестировщика. Люблю учиться новому и совершенствовать свои навыки как в IT, так и в игровой сфере.
+                </div>
+            </section>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА -->
+        <div class="right-col">
+
+            <!-- ОПЫТ РАБОТЫ / СТАЖИРОВКИ -->
+            <section class="block">
+                <h2>Опыт работы</h2>
+
+                <div class="job-item">
+                    <div class="job-header">
+                        <span>Стажёр-тестировщик</span>
+                        <span>октябрь 2025 – декабрь 2025</span>
+                    </div>
+                    <div class="company">ООО «АКАТАН», Вологда</div>
+                    <ul class="desc">
+                        <li>Проводил функциональное и регрессионное тестирование веб-приложений</li>
+                        <li>Составил более 50 тест-кейсов</li>
+                        <li>Участвовал в ежедневных стендапах и ретроспективах команды</li>
+                    </ul>
+                </div>
+
+                <div class="job-item">
+                    <div class="job-header">
+                        <span>Стажёр-тестировщик</span>
+                        <span>апрель 2026 – май 2026</span>
+                    </div>
+                    <div class="company">ООО «АКАТАН», Вологда</div>
+                    <ul class="desc">
+                        <li>Разработал веб-сайт для компании ООО «РДЦ»</li>
+                        <li>Разработал NoSQL базу данных для веб-сайта при помощи MongoDB</li>
+                        <li>Провел простое тестирование сайта с помощью тест-кейсов</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- ДОПОЛНИТЕЛЬНАЯ ИНФОРМАЦИЯ (вставьте ваш текст) -->
+            <!-- ============================================ -->
+            <section class="block">
+                <h2>Дополнительная информация</h2>
+                <ul class="info-text">
+                    <!-- ЗДЕСЬ НАПИШИТЕ ВАШ ТЕКСТ -->
+                    <li>Не женат</li>
+                    <li>Знание английского языка — чтение технической документации</li>
+                    <li>Готовность к удаленной работе</li>
+                    <li>Готовность к командировкам и переезду</li>
+                    <li>Прохождение курсов по тестированию и программированию на Stepik</li>
+                </ul>
+            </section>
+            <!-- ============================================ -->
+
+        </div> <!-- right-col -->
+    </div> <!-- main-grid -->
+</div> <!-- resume-card -->
+
+</body>
+</html>
